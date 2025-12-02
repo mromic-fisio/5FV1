@@ -1,0 +1,24 @@
+{
+"textos": [
+    {
+        
+        "concepto": "Mucosa",
+        "texto": "MUCOSA. La mucosa recubre la superficie lumina del tracto digestivo"
+    },
+    {
+        "concepto": "Submucosa",
+        "texto": "Capa de tejido conjuntivo laxo"
+    },
+    {
+        "concepto":"MuscularExterna",
+        "texto":"La muscularis externa, es la principal capa de músculos liso del tubo digestivo, rodea a la submucosa, en gran parte del tracto. Consista en dos capas, la capa interna circular y la capa externa  longitudinal.  La capa circular rodea al tubo. La contracción de las fibras circulares disminuye el diámetro del lumen, constriñendo el tubo. La contracción de la capa muscular externa longitudinal, lo acortan."
+    },
+    
+     {"concepto":"PlexoMientérico","texto":"Red neuronal difusa, con pequeños ganglios que generan la motilidad intestinal"   },
+        
+     {"concepto":"Serosa","texto":"Capa de tejido conjuntivo que forma la capa viceral del peritoneo"   },
+     {"concepto":"PlexoSubmucoso","texto":"La función principal del plexo submucoso (o de Meissner) es regular las secreciones glandulares, el flujo sanguíneo local, el transporte de agua y electrolitos, y la actividad muscular de la muscularis mucosae en el tracto gastrointestinal. Detecta la señalización de nutrientes a través del epitelio intestinal para controlar la secreción de jugos y lubricación, así como para ayudar en la mezcla y absorción de nutrientes. " },
+     {"concepto":"PlexoMienterico","texto":"La función principal del plexo mientérico de Auerbach es controlar la motilidad del tubo digestivo, principalmente a través de la peristalsis. Este plexo, situado entre las capas musculares del intestino, regula la tonicidad, la fuerza y la frecuencia de las contracciones musculares que impulsan los alimentos a través del tracto digestivo."}
+    
+]
+}

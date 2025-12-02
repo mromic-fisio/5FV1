@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and Drop Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- E-learning js -->
+    <link rel="stylesheet" href="./css/e-learning-js.css">
+    <!-- E-learning js -->
+
+    <!-- Onw styles -->
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/content.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <!-- Onw styles -->
+    <style>
+         .container{
+            height: 300px;
+            width: 600px;
+         }
+         .div-vacia {
+            height: 33px;
+            width: 100px;
+            
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+            <p> Arrastre las palabras de la derecha a su posición correcta en la columna central</p>
+            </div>
+            <!-- Primera columna con la imagen -->
+            <div class="col-6 text-center">
+                <img src="./img/capasGI.png"alt="Placeholder Image" class="img-fluid">
+            </div>
+            
+            <!-- Segunda columna con divisiones target -->
+            <div class="col-3 answers_place_4_1">
+                <div id="" class="div-vacia"></div>
+                <div id="" class="div-vacia"></div>
+                <div id="" class="div-vacia"></div>
+                
+                <div data-question="1" class="box d-flex"></div>
+                <div id="" class="div-vacia"></div>
+                <div id="" class="div-vacia"></div>
+                <div id="" class="div-vacia"></div>
+                
+                <div data-question="2" class="box d-flex"></div>
+                <div data-question="3" class="box d-flex"></div>
+            </div>
+
+            <!-- Tercera columna con palabras arrastrables -->
+            <div class="col-3 d-flex flex-column  answer_options_4_1">
+              <div class="box_answer_content box answer_par mt-1" data-option="1">mucosa</div></li>
+              <div class="box answer_content box answer_par mt-1" data-option="2">submucosa</div></li>
+              <div class="box_answer_content box answer_par mt-1" data-option="3">muscular </div></li>
+                
+            </div>
+        </div>
+    </div>
+    <div class="btn_activities">
+        <div id="check_answers_4_1">
+            <span>Check</span>
+        </div>
+        <div id="reset_answers_4_1">
+            <span>Resetear</span>
+        </div>
+        <div id="answers_4_1">
+            <span>Respuestas</span>
+        </div>
+    </div>
+    <!-- E-learning js -->
+    <script type="module" src="./js/drag-and-drop.js"></script>
+    <!-- E-learning js -->
+
+    <!-- Own js -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
