@@ -14,12 +14,12 @@
 <!-- use zimjs.com/distill for minified individual functions! -->
 <script src="https://zimjs.org/cdn/pizzazz_01.js"></script>
 	
-<script src="https://zimjs.com/bits/footer9.js"></script><!-- you will not need this -->
+
 	<style>
 		body {margin:0px; padding:0px; background-color:#eee;}
 		#frame_hijo {position:absolute; top:0; bottom:0; right:0;left:0;background-color:#333; display:inline-block; margin-right:20px;}
 		#frame_padre {position:relative; background-color:#333; display:inline-block; vertical-align:top;}
-		main {width:420px; margin:0px auto;}
+		main {width:600px; margin:0px auto;}
 		nav, footer {width:100%; padding:20px 0px; text-align:center;}
 		a {outline:none;}
 		footer a {
@@ -54,7 +54,7 @@ var outerColor = light;
 //var frame = new Frame(scaling, width, height, color, outerColor, assets, path,  waiter);
 
 window.addEventListener("DOMContentLoaded", function(e) {
-const frame = new Frame(scaling,width,height,color,outerColor,"anat_mic_tgi.png", "./img/");
+const frame = new Frame(scaling,width,height,color,outerColor,"anat_mic_tgi.png", "../img/");
 
 
 frame.on("ready", () => {

@@ -1,11 +1,15 @@
 
 // Configuración
-const totalPaginas = 5;     // Total de páginas
+const totalPaginas = 4;     // Total de páginas
 const baseNombre   = "5fv1-pag"; 
 const sufijo       = "-balance.html";
 
 // Obtener nombre del archivo actual
 const actual = window.location.pathname.split("/").pop();
+if (actual=="index.html") {
+actual=="5fv1-pag1-balance.html"
+
+}
 
 // Extraer número de página actual usando una expresión regular
 const match = actual.match(/pag(\d+)/);
