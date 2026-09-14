@@ -1,202 +1,250 @@
 <!doctype html>
 <html>
+
 <head>
-<meta charset="utf-8" />
-<title>ZIM BITS - Two Canvases for JavaScript HTML 5 Canvas and CreateJS - Tips, Techniques and Tutorials</title>
+	<meta charset="utf-8" />
+	<title>ZIM BITS - Two Canvases for JavaScript HTML 5 Canvas and CreateJS - Tips, Techniques and Tutorials</title>
 
-<!-- Welcome to ZIM at https://zimjs.com - Code Creativity!              	        -->
-<!-- ZIM runs on the HTML Canvas powered by JavaScript and CreateJS https://createjs.com -->
-<!-- Founded by Inventor Dan Zen - http://danzen.com - Canadian New Media Award Winner 	-->
-<!-- ZIM is free to use. You can donate to help improve ZIM at http://zimjs.com/donate 	-->
+	<!-- Welcome to ZIM at https://zimjs.com - Code Creativity!              	        -->
+	<!-- ZIM runs on the HTML Canvas powered by JavaScript and CreateJS https://createjs.com -->
+	<!-- Founded by Inventor Dan Zen - http://danzen.com - Canadian New Media Award Winner 	-->
+	<!-- ZIM is free to use. You can donate to help improve ZIM at http://zimjs.com/donate 	-->
 
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=fIiXumfkfgAL1lEi2JFUNvTUYdDV8m5U7IfWVIx3pZDel9lw4eH4D_VzFJBzZfrRrJad4tMMvqMgIy6IzamGfkcpETzMECj6kZgZ8HXc7QNmu1yZONlvYkmDwDETwhTJ8gh67PNleh6VBYhClmkkqsebAzn_734B98obB3oQLyqwVX7hEQdYpkQ9j0pCT2NAUKb4WzHYRxre4M1c_B2qmA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9yb21pc2VydmVyLndvcms6MjA4My9jcHNlc3M2MDY3ODExODk3L2Rvd25sb2FkP3NraXBlbmNvZGU9MSZmaWxlPSUyZmhvbWUlMmZyb21pc2VydiUyZnB1YmxpY19odG1sJTJmaG90b3Nwb3RfdmVyc2lvbjEuaHRtbA"/><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ABS_7Vvi7f-gnMoNFuiaVd77-RArNXxEcvYTCn18EbulEc0fu54DwDVvyMIxqg_h7R1P8SfKIKRfqBKbe6_SYkeKa8t9w0YRMb_xl2HSxFxLbj51DJy53GySB7Fd7IhcyDBXT1EV85lMFGemkHBP4-7MG_TZUgsDVUXogec5lCBeXpwsxdxaMZnp-Kr7IYuKBkYg7pEWaTg9xX_wHDidKOZaHX984JaWqFeXWQaq4_Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9ob3N0LmhkZHBvb2w2Lm5ldDoyMDgzL2Nwc2VzczkwMjYwMjE1MjAvZG93bmxvYWQ_c2tpcGVuY29kZT0xJmZpbGU9JTJmaG9tZSUyZnJvbWlzZXJ2JTJmcHVibGljX2h0bWwlMmZtaXNfcGFnaW5hcyUyZmhvdG9zcG90X3ZlcnNpb24xLmh0bWw"/><script src="https://zimjs.org/cdn/1.3.2/createjs.js"></script>
-<script src="https://zimjs.org/cdn/cat/00/zim.js"></script>
-<!-- use zimjs.com/distill for minified individual functions! -->
-<script src="https://zimjs.org/cdn/pizzazz_01.js"></script>
-	
+	<script src="https://zimjs.org/cdn/1.3.2/createjs.js"></script>
+	<script src="https://zimjs.org/cdn/cat/00/zim.js"></script>
+	<!-- use zimjs.com/distill for minified individual functions! -->
+	<script src="https://zimjs.org/cdn/pizzazz_01.js"></script>
+
 
 	<style>
-		body {margin:0px; padding:0px; background-color:#eee;}
-		#frame_hijo {position:absolute; top:0; bottom:0; right:0;left:0;background-color:#333; display:inline-block; margin-right:20px;}
-		#frame_padre {position:relative; background-color:#333; display:inline-block; vertical-align:top;}
-		main {width:600px; margin:0px auto;}
-		nav, footer {width:100%; padding:20px 0px; text-align:center;}
-		a {outline:none;}
+		body {
+			margin: 0px;
+			padding: 0px;
+			background-color: #eee;
+		}
+
+		#frame_hijo {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			right: 0;
+			left: 0;
+			background-color: #333;
+			display: inline-block;
+			margin-right: 20px;
+		}
+
+		#frame_padre {
+			position: relative;
+			background-color: #333;
+			display: inline-block;
+			vertical-align: top;
+		}
+
+		main {
+			width: 600px;
+			margin: 0px auto;
+		}
+
+		nav,
+		footer {
+			width: 100%;
+			padding: 20px 0px;
+			text-align: center;
+		}
+
+		a {
+			outline: none;
+		}
+
 		footer a {
-			font-family:Courier New; padding:5px 8px; background-color:#ddd;
-			border:dashed thin #666; text-decoration:none; color:#666;
-		}|
-		footer a:hover {background-color:#fff;}
-		footer {margin-bottom:30px;}
+			font-family: Courier New;
+			padding: 5px 8px;
+			background-color: #ddd;
+			border: dashed thin #666;
+			text-decoration: none;
+			color: #666;
+		}
+
+		| footer a:hover {
+			background-color: #fff;
+		}
+
+		footer {
+			margin-bottom: 30px;
+		}
 	</style>
 
 	<script>
-// ultima modificacion 6 de mayo de 2021	
-	// soy hotspot 13:15
-// SCALING OPTIONS
-// scaling can have values as follows with full being the default
-// "fit"	sets canvas and stage to dimensions and scales to fit inside window size
-// "outside"	sets canvas and stage to dimensions and scales to fit outside window size
-// "full"	sets stage to window size with no scaling
-// "tagID"	add canvas to HTML tag of ID - set to dimensions if provided - no scaling
+		// ultima modificacion 6 de mayo de 2021	
+		// soy hotspot 13:15
+		// SCALING OPTIONS
+		// scaling can have values as follows with full being the default
+		// "fit"	sets canvas and stage to dimensions and scales to fit inside window size
+		// "outside"	sets canvas and stage to dimensions and scales to fit outside window size
+		// "full"	sets stage to window size with no scaling
+		// "tagID"	add canvas to HTML tag of ID - set to dimensions if provided - no scaling
 
-var scaling = "fit"; // this will resize to fit inside the screen dimensions
-var width = 1000;
-var height = 800;
-var color = dark; // or any HTML color such as "violet" or "#333333"
-var outerColor = light;
+		var scaling = "fit"; // this will resize to fit inside the screen dimensions
+		var width = 1000;
+		var height = 800;
+		var color = "dark"; // or any HTML color such as "violet" or "#333333"
+		var outerColor = "light";
 
-//const frame = new Frame({assets:{id:"special", src:"http://romiserver.work/assets/anat_mic_tgi.PNG", noCORSonImage:true}});
-//const frame = new Frame({assets:"http://romiserver.work/assets/anat_mic_tgi.PNG"});
-// si corro este desde local me da este error.
-//Access to XMLHttpRequest at 'http://romiserver.work/assets/anat_mic_tgi.PNG' from origin 
-//'http://127.0.0.1:5500' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
-//var frame = new Frame(scaling, width, height, color, outerColor, assets, path,  waiter);
+		//const frame = new Frame({assets:{id:"special", src:"http://romiserver.work/assets/anat_mic_tgi.PNG", noCORSonImage:true}});
+		//const frame = new Frame({assets:"http://romiserver.work/assets/anat_mic_tgi.PNG"});
+		// si corro este desde local me da este error.
+		//Access to XMLHttpRequest at 'http://romiserver.work/assets/anat_mic_tgi.PNG' from origin 
+		//'http://127.0.0.1:5500' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+		//var frame = new Frame(scaling, width, height, color, outerColor, assets, path,  waiter);
 
-window.addEventListener("DOMContentLoaded", function(e) {
-const frame = new Frame(scaling,width,height,color,outerColor,"anat_mic_tgi.png", "../img/");
-
-
-frame.on("ready", () => {
-    var stage = frame.stage;
-    var stageW = frame.width;
-    var stageH = frame.height;
+		window.addEventListener("DOMContentLoaded", function (e) {
+			const frame = new Frame(scaling, width, height, color, outerColor, "anat_mic_tgi.png", "../img/");
 
 
-   imagen= asset("anat_mic_tgi.png").centerReg().mov(0, -40);
+			frame.on("ready", () => {
+				var stage = frame.stage;
+				var stageW = frame.width;
+				var stageH = frame.height;
 
-    var boton_gira_imagen = new Button({corner:0, backgroundColor:orange})
-		.pos(30, 641);
-	var text = "Gira";
-	
-	var mensaje = new Label(text, 25, null, blue, orange)
-		.pos(boton_gira_imagen.x + boton_gira_imagen.width + 30, boton_gira_imagen.y + boton_gira_imagen.height / 2)
-		.expand(); // makes hitArea bigger - can set how much too
 
-	// used these to determine rectangle for vertical DAN ZEN logo (hit P for pixels)
-	 new Grid(stage).addTo();
-	// new Guide(stage).addTo();
-	// new Guide(stage,false).addTo();
-	pizzazz.listShapes();
-	var t  = new TextArea({width:300, height:200,backgroundColor:white, color:black});
+				imagen = asset("anat_mic_tgi.png").centerReg().mov(0, -40);
 
-	
+				var boton_gira_imagen = new Button({ corner: 0, backgroundColor: orange })
+					.pos(30, 641);
+				var text = "Gira";
+
+				var mensaje = new Label(text, 25, null, blue, orange)
+					.pos(boton_gira_imagen.x + boton_gira_imagen.width + 30, boton_gira_imagen.y + boton_gira_imagen.height / 2)
+					.expand(); // makes hitArea bigger - can set how much too
+
+				// used these to determine rectangle for vertical DAN ZEN logo (hit P for pixels)
+				new Grid(stage).addTo();
+				// new Guide(stage).addTo();
+				// new Guide(stage,false).addTo();
+				pizzazz.listShapes();
+				var t = new TextArea({ width: 300, height: 200, backgroundColor: white, color: black });
 
 
 
 
-	// 2. add them to a HotSpots() object
-	var hs = new HotSpots([
-		// 3. pass in a callback function for each spot
-		//{page:stage, rect:[141,71,700,550], call:function(){zgo("https://es.wikipedia.org/wiki/Aparato_digestivo", "_blank");}},
-		{page:stage, rect:[616,320,92,32], call:function(){establecer_texto("Mucosa");}},
-		{page:stage, rect:[621,427,134,32], call:function(){establecer_texto("Submucosa");}},
-		{page:stage, rect:[737,514,110,40], call:function(){establecer_texto("MuscularExterna");}},
-		{page:stage, rect:[455,616,92,25], call:function(){establecer_texto("Serosa");}},
-		{page:stage, rect:[140,469,112,43], call:function(){establecer_texto("PlexoMienterico");}},
-		{page:stage, rect:[186,545,186,38], call:function(){establecer_texto("PlexoSubmucoso");}},
-		{page:stage, rect:boton_gira_imagen, call:animation}, // or could have used function literal here as well
-		{page:stage, rect:mensaje, call:fade}
-	]);
-  async function establecer_texto(concepto){
-	try {
-       
-		const resultado = await fetch('textos.json');
-	   const db = await resultado.json();
-	   const {textos} = db;
-	  
-	   for (i=0; i < textos.length; i++) {
-        if(textos[i].concepto == concepto){
-           t.text=textos[i].texto
-		   console.log(t.text)
-        }
-	}
-	} catch (error) {
-      console.log(error);
-	}
-	
 
-	
-    
 
-	/*
-	const _label = new Label({
-	size:18,
-	font:"rockwell",
-	
-	color:"white",
-	align:"center",
-	lineHeight:50
-}).sha();
-*/
+				// 2. add them to a HotSpots() object
+				var hs = new HotSpots([
+					// 3. pass in a callback function for each spot
+					//{page:stage, rect:[141,71,700,550], call:function(){zgo("https://es.wikipedia.org/wiki/Aparato_digestivo", "_blank");}},
+					{ page: stage, rect: [616, 320, 92, 32], call: function () { establecer_texto("Mucosa"); } },
+					{ page: stage, rect: [621, 427, 134, 32], call: function () { establecer_texto("Submucosa"); } },
+					{ page: stage, rect: [737, 514, 110, 40], call: function () { establecer_texto("MuscularExterna"); } },
+					{ page: stage, rect: [455, 616, 92, 25], call: function () { establecer_texto("Serosa"); } },
+					{ page: stage, rect: [140, 469, 112, 43], call: function () { establecer_texto("PlexoMienterico"); } },
+					{ page: stage, rect: [186, 545, 186, 38], call: function () { establecer_texto("PlexoSubmucoso"); } },
+					{ page: stage, rect: boton_gira_imagen, call: animation }, // or could have used function literal here as well
+					{ page: stage, rect: mensaje, call: fade }
+				]);
+				async function establecer_texto(concepto) {
+					try {
 
-const _pane = new zim.Pane({
-	width:100, height:100,
+						const resultado = await fetch('textos.json');
+						const db = await resultado.json();
+						const { textos } = db;
 
-	
-	modal:false,
-	// 2. Use pizzazz.createShape(type, color, width, height) (or use your own Shape, Bitmap, Container, etc.)
-	// 3. Pass the shape into the Button or Pane class as the background parameter
-	backing:pizzazz.makeShape("roadside", orange).sca(5)});
+						for (i = 0; i < textos.length; i++) {
+							if (textos[i].concepto == concepto) {
+								t.text = textos[i].texto
+								console.log(t.text)
+							}
+						}
+					} catch (error) {
+						console.log(error);
+					}
 
 
 
- _pane.show();
- t.center(_pane);
- t.mov(0,30);
-
- _pane.on("close", function () {
-		t.removeFrom();
-		stage.update();
-	});
-
-   } // fin de estableer texto
-	// 4. make the callback functions
-	
-	
-	function animation() {
-		imagen.animate({rotation:imagen.rotation+360}, .300);
-	}
-	function fade() {
-		boton_gira_imagen.animate({props:{alpha:0}, time:.300, rewind:true});
-	}
-
-	// 5. show() the HotSpots if you want to (will show rectangles only - not objects)
-	// hs.show(); // a little hard to see in this case - but play around with position to test
 
 
-	var title = "Anatomía de la pared del tracto Gastro Intestinal";
-	var label = new Label(title, 30, null, "#666")
-		.pos(20, 20);
+					/*
+					const _label = new Label({
+					size:18,
+					font:"rockwell",
+					
+					color:"white",
+					align:"center",
+					lineHeight:50
+				}).sha();
+				*/
 
-	
-
-    stage.update();
-}); //fin de ready
-}); // end of dom loaded
-
-</script>	
+					const _pane = new zim.Pane({
+						width: 100, height: 100,
 
 
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimal-ui" />
+						modal: false,
+						// 2. Use pizzazz.createShape(type, color, width, height) (or use your own Shape, Bitmap, Container, etc.)
+						// 3. Pass the shape into the Button or Pane class as the background parameter
+						backing: pizzazz.makeShape("roadside", orange).sca(5)
+					});
+
+
+
+					_pane.show();
+					t.center(_pane);
+					t.mov(0, 30);
+
+					_pane.on("close", function () {
+						t.removeFrom();
+						stage.update();
+					});
+
+				} // fin de estableer texto
+				// 4. make the callback functions
+
+
+				function animation() {
+					imagen.animate({ rotation: imagen.rotation + 360 }, .300);
+				}
+				function fade() {
+					boton_gira_imagen.animate({ props: { alpha: 0 }, time: .300, rewind: true });
+				}
+
+				// 5. show() the HotSpots if you want to (will show rectangles only - not objects)
+				// hs.show(); // a little hard to see in this case - but play around with position to test
+
+
+				var title = "Anatomía de la pared del tracto Gastro Intestinal";
+				var label = new Label(title, 30, null, "#666")
+					.pos(20, 20);
+
+
+
+				stage.update();
+			}); //fin de ready
+		}); // end of dom loaded
+
+	</script>
+
+
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimal-ui" />
 
 </head>
 
 <body>
 
-<main>
-    <nav>
-    	<a href="https://zimjs.com/bits.html#two">
-        <img src="https://zimjs.com/images/zimbits.png"></a>
-    </nav>
+	<main>
+		<nav>
+			<a href="https://zimjs.com/bits.html#two">
+				<img src="https://zimjs.com/images/zimbits.png"></a>
+		</nav>
 
-	<!-- 1. make div tags to hold the two canvases (or other types of tags - but NOT canvas tags) -->
-    <div id="one"></div><div id="two"></div>
+		<!-- 1. make div tags to hold the two canvases (or other types of tags - but NOT canvas tags) -->
+		<div id="one"></div>
+		<div id="two"></div>
 
-    <footer>
-    	<a href="https://zimjs.com/bits.html#two">ZIM BITS</a>  
-        <a href="https://zimjs.com/bits/two.html">SEE CODE</a>
-    </footer>
-</main>
+		<footer>
+			<a href="https://zimjs.com/bits.html#two">ZIM BITS</a>
+			<a href="https://zimjs.com/bits/two.html">SEE CODE</a>
+		</footer>
+	</main>
 </body>
+
 </html>

@@ -1,14 +1,12 @@
-
 // Configuración
 const totalPaginas = 4;     // Total de páginas
 const baseNombre   = "5fv1-pag"; 
 const sufijo       = "-balance.html";
 
 // Obtener nombre del archivo actual
-const actual = window.location.pathname.split("/").pop();
-if (actual=="index.html") {
-actual=="5fv1-pag1-balance.html"
-
+let actual = window.location.pathname.split("/").pop();
+if (actual === "" || actual === "index.html") {
+    actual = "5fv1-pag1-balance.html";
 }
 
 // Extraer número de página actual usando una expresión regular
@@ -25,7 +23,11 @@ const btnNext = document.getElementById("ff");
 
 // Asignar enlaces dinámicos
 if (pagAnterior) {
-    btnBack.href = `${baseNombre}${pagAnterior}${sufijo}`;
+    if (pagAnterior === 1) {
+        btnBack.href = "index.html";
+    } else {
+        btnBack.href = `${baseNombre}${pagAnterior}${sufijo}`;
+    }
 } else {
     // Deshabilitar botón atrás
     btnBack.removeAttribute("href");
@@ -39,4 +41,3 @@ if (pagSiguiente) {
     btnNext.removeAttribute("href");
     btnNext.querySelector("img").src = "./img/btn_ff_disabled.gif";
 }
-

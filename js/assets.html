@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Assets - ZIM 00 - JavaScript Canvas Framework</title>
+
+    <script type="text/javascript"
+        src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=VL2wgKedxrx8yWMNrWuJEWmbigw1MOH-Yp4Q9MKBJBA1MS6x-OpaJL9YOrBQJT1bFh32jikt-PkWfXaLIRNdNQ"
+        charset="UTF-8"></script>
+    <link rel="stylesheet" crossorigin="anonymous"
+        href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly96aW1qcy5jb20vemltL2Fzc2V0cy5odG1s" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSHN2BZVKW"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-GSHN2BZVKW');</script>
+
+    <!-- zimjs.com - JavaScript Canvas Framework -->
+
+    <script type=module>
+
+        import zim, { makePattern } from "https://zimjs.org/cdn/017/zim_pizzazz";
+
+        // each example will import the interface widget
+        import { makeInterface } from "https://zimjs.com/zim/interface";
+
+        const frame = new Frame(FIT, 1024, 768, light, dark, null, { font: "reuben", src: "Reuben.otf" }, "assets/");
+        frame.on("ready", () => {
+            const stage = frame.stage;
+            let stageW = frame.width;
+            let stageH = frame.height;
+
+            // put your code here
+
+            // ASSETS 
+            // Here is an example of using Pic(), Vid(), Aud() and SVG()
+            // These are new to ZIM 00 and wrap the traditional asset() system (which is still available).
+            // We recommend preloading the assets in the Frame() or with frame.loadAssets() assets and path parameters
+            // to batch the loading and make sure they are ready to use on "ready" or "complete". 
+            // In this case we have not preloaded any assets so they will be lazy-loaded. 
+
+            // LAZY-LOADING 
+            // Lazy-loading loads on demand but some features such as Tile() and Scroller() 
+            // need to have preloaded assets or lazy-loaded assets with dimensions provided 
+            // and will give warning in the console if this is not the case. 
+            // Most ZIM scaling, positioning and cloning should work but there is a double call
+            // when using Lazy-loading without dimensions.
+            // Lazy-loaded assets will dispatch a "complete" or "ready" event when loaded 
+
+            // WARNING
+            // Loading assets locally on the canvas may give a security error 
+            // see https://zimjs.com/tips.html?IMAGES for simple solutions that will work with all assets
+            // There are also CORS issues when loading assets from other Websites 
+            // Generally, assets should be loaded from your own Website or a site with CORS set allow loading 
+            // Read the docs https://zimjs.com/docs.html?item=Pic for more info on CORS
+
+            // PATH CONSTANT 
+            // ZIM 00 now has a PATH constant to set the path for any lazy-loaded assets 
+            // Note: this will automatically be set by Frame(), loadAssets() path parameters
+            // so it is already assets/ due to the path parameter in the Frame 
+            // but then can be overwritten with PATH = "path/" if we wanted to...
+            // All these assets are in the assets/ folder 
+            // but PATH can be adjusted as needed for loading from different paths
+            PATH = "assets/";
+
+            // PIC 
+            // Here is the Pic class - each object is its own image (a Container with a Bitmap inside)
+            // So calling new Pic("examples.jpg") again is a new object 
+            // there is no need to clone - but cloning works too.
+            // The Pic object has a type of "Pic" once loaded and has "ready" and "complete" events 
+            // and a type of "AC" (Asset Container) or "ACWB" (Asset Container with Bounds) as loading
+            // To use the Pic in a Tile right away, either preload the pic or provide width and height
+            const pic = new Pic("examples.jpg")
+                .scaleTo()
+                .alp(.2)
+                .center();
+
+
+            // VID 
+            // Here is the new Vid class that creates HTML 5 video and source tags with display:none 
+            // The video is then read into a ZIM Bitmap which sits in the Vid container 
+            // We must interact before playing the video
+            // The Vid object has a type of "Vid" and has "ready" and "complete" events
+            const video = new Vid("video.mp4")
+                .sca(.5)
+                .cur()
+                .alp(0)
+                .pos(250, 0, CENTER, BOTTOM)
+                .drag();
+
+            // init gets called when pane is closed
+            STYLE = { font: "reuben", variant: true, size: 50 };
+            const pane = new Pane("Pic()   Vid()   Aud()   SVG()", yellow, null, 800, 230).show(init);
+
+            function init() {
+                video
+                    .keyOut("#01b03f", .2) // key out the green
+                    .animate({ alpha: 1 }, .5)
+                    .play();
+
+                // video.on("mousedown", () => { 
+                //     // note videoPaused property
+                //     // not paused (which is for animation)
+                //     video.pause(!video.videoPaused);        
+                // });
+
+
+                // SVG 
+                // Here is the SVG class to load SVG files or tags 
+                // This can result in a Bitmap (default) very nicely scalable as well!
+                // or an SVGContainer with Squiggles, Blobs and trasformable shapes 
+                // Here we Tile, preloading or dimensions are needed 
+                // The SVG object has a type of "SVG" (once loaded) and has "ready" and "complete" events
+                const tile = new Tile(new SVG("forest.svg", 130, 130), 2, 1)
+                    .sca(2)
+                    .center()
+                    .mov(0, -50)
+                    .ord(-2) // before the video and interface
+                    .drag() // use drag({all:true}) to drag whole Tile otherwise items drag
+                    .alp(0) // optionally dramatically fade in
+                    .animate({ alpha: 1 }, 5);
+
+                // AUD 
+                // Here we play two sounds using the Aud class
+                // These can be styled (as can the others)
+                // and maxNum and interrupt are now more readily available
+                // maxNum says how many instances of the sound can play at a given time 
+                // and interrupt says whether to let the sound play or start it again
+                // the default is "none" to let it play - here we set it to "any" to start it again
+                // A maxNum of 2 actually works well for this example
+                // The Aud object has a type of "Aud" (once loaded) and has "ready" and "complete" events
+                STYLE = {
+                    maxNum: 1,
+                    interrupt: "any"
+                }
+                const press = new Aud("press.mp3", .4);
+                const reward = new Aud("reward.mp3", .2);
+
+                tile.on("mousedown", () => {
+                    press.play();
+                });
+                tile.on("pressup", () => {
+                    reward.play();
+                });
+
+                timeout(.5, () => {
+                    zog(zim.assets)
+                })
+
+            }
+
+            makeInterface(frame, makePattern).pos(30, 30, RIGHT, TOP);
+
+
+            stage.update();
+
+        });
+
+    </script>
+    <meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+    <script>
+        var r = Math.round(Math.random() * 1000000);
+        document.write('<img src=/cgi-bin/traffic_plus?company=danzen&page=zimzim_mini_Assets&r=' + r + ' width=1 height=1>');
+    </script>
+</body>
+
+</html>

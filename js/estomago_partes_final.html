@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>ZIM Control Motor</title>
+  <script type=module>
+    import zim from "https://zimjs.org/cdn/017/zim";
+    const frame = new Frame(FIT, 1024, 768, green, dark, "estomago2.png", "assets/");
+    frame.on("ready", () => {
+      const stage = frame.stage;
+      let width = frame.width;
+      let height = frame.height;
+
+      // put your code here
+
+      // ASSETS 
+      // Here is an example of using Pic(), Vid(), Aud() and SVG()
+      // These are new to ZIM 00 and wrap the traditional asset() system (which is still available).
+      // We recommend preloading the assets in the Frame() or with frame.loadAssets() assets and path parameters
+      // to batch the loading and make sure they are ready to use on "ready" or "complete". 
+      // In this case we have not preloaded any assets so they will be lazy-loaded. 
+
+      // LAZY-LOADING 
+      // Lazy-loading loads on demand but some features such as Tile() and Scroller() 
+      // need to have preloaded assets or lazy-loaded assets with dimensions provided 
+      // and will give warning in the console if this is not the case. 
+      // Most ZIM scaling, positioning and cloning should work but there is a double call
+      // when using Lazy-loading without dimensions.
+      // Lazy-loaded assets will dispatch a "complete" or "ready" event when loaded 
+
+      // WARNING
+      // Loading assets locally on the canvas may give a security error 
+      // see https://zimjs.com/tips.html?IMAGES for simple solutions that will work with all assets
+      // There are also CORS issues when loading assets from other Websites 
+      // Generally, assets should be loaded from your own Website or a site with CORS set allow loading 
+      // Read the docs https://zimjs.com/docs.html?item=Pic for more info on CORS
+
+      // PATH CONSTANT 
+      // ZIM 00 now has a PATH constant to set the path for any lazy-loaded assets 
+      // Note: this will automatically be set by Frame(), loadAssets() path parameters
+      // so it is already assets/ due to the path parameter in the Frame 
+      // but then can be overwritten with PATH = "path/" if we wanted to...
+      // All these assets are in the assets/ folder 
+      // but PATH can be adjusted as needed for loading from different paths
+      PATH = "assets/";
+
+      // PIC 
+      // Here is the Pic class - each object is its own image (a Container with a Bitmap inside)
+      // So calling new Pic("examples.jpg") again is a new object 
+      // there is no need to clone - but cloning works too.
+      // The Pic object has a type of "Pic" once loaded and has "ready" and "complete" events 
+      // and a type of "AC" (Asset Container) or "ACWB" (Asset Container with Bounds) as loading
+      // To use the Pic in a Tile right away, either preload the pic or provide width and height
+      const pic = new Pic("estomago2.png").center(stage);
+
+
+      // Usamos un fondo representativo para el ejemplo
+      // new Rectangle(width, height, green).addTo(stage);
+      new Grid(stage).addTo();
+      // 1. RECTÁNGULOS DE DESTINO
+      const rects = [];
+      const nombres = ["fondo", "cuerpo", "antro", "piloro", "cardias"];
+
+      for (let i = 0; i < 5; i++) {
+        // Es vital asignar un ID único para la comparación lógica
+        const rect = new Rectangle({ width: 170, height: 50, color: "white", borderColor: "black" })
+          .loc(0, 0) // Posiciones se definen abajo
+          .addTo(stage);
+        rect.name = nombres[i]; // Usamos name para identificar el destino
+        rects.push(rect);
+      }
+      // Posicionamiento de rectángulos
+      rects[0].loc(460, 240); // fondo
+      rects[1].loc(477, 321); // cuerpo
+      rects[2].loc(463, 387); // antro
+      rects[3].loc(117, 350); // piloro
+      rects[4].loc(130, 224); // cardias
+      // 2. LA LISTA (El origen)
+      const list = new List({
+        titleBar: "Lista de palabras",
+        backgroundColor: orange,
+        list: ["fondo", "cuerpo", "antro", "piloro", "cardias"],
+        align: LEFT,
+        width: 180,
+        height: 250,
+        vertical: true,
+        viewNum: 5,
+        drop: true,
+        dropTargets: rects,
+        dropSelf: true
+      }).pos(750, 150);
+
+      list.on("dropup", test);
+
+
+
+      // 3. LÓGICA DE VALIDACIÓN
+      function test() {
+        timeout(.1, () => {
+
+          const itemArrastrado = list.dropItem;
+          const targetRect = list.dropTarget;
+
+          if (!targetRect) return;
+          if (itemArrastrado.text == targetRect.name) {
+            good(targetRect);
+            itemArrastrado.noDrag(); // Bloqueamos el ítem tras acertar
+          } else {
+            bad(targetRect);
+
+            // 🔧 FIX: Resetear la propiedad interna "dropFull" del target.
+            // ZIM marca target.dropFull = true cuando un item se coloca en él.
+            // Sin resetearla, ZIM considera el target "lleno" y rechaza
+            // futuros drops, haciendo que list.dropTarget sea null.
+            targetRect.dropFull = false;
+
+            // Limpiar la referencia de droppedTarget en el item
+            // para que ZIM no intente liberar un target incorrecto después.
+            itemArrastrado.droppedTarget = null;
+            itemArrastrado.dropTarget = null;
+
+            // Usamos exactamente tu lógica original que funcionaba bien
+            itemArrastrado.removeFrom();
+            list.addAt(itemArrastrado, list.dropIndex);
+
+            // Actualizamos la lista para que asimile los cambios
+            list.updateDrop();
+
+            list.update();
+            stage.update();
+          }
+        });
+      }
+      function good(rect) {
+        new Emoji("✅").sca(0.7).pos(rect.x - 30, rect.y, LEFT, CENTER, stage);
+      }
+      function bad(rect) {
+        const error = new Emoji("❌").sca(0.7).loc(rect.x - 40, rect.y + 10, stage);
+        error.animate({ props: { alpha: 0 }, wait: 1, time: 0.5 }); // Se desvanece tras 1 seg
+      }
+      stage.update();
+    });
+  </script>
+  <meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body></body>
+
+</html>
